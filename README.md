@@ -1,6 +1,21 @@
-# ♟ Chess Project
+# Chess — Full-Stack Engineering Project
 
 A full-stack offline and online chess platform built with **Django 6** (backend) and **Angular 21** (frontend).
+
+## Project overview
+
+A software engineering project combining a Django REST API, WebSocket game sessions, matchmaking, chess board logic and an Angular client. The repository separates backend and frontend source and includes API documentation and test examples.
+
+| Start here | Purpose |
+| --- | --- |
+| [Quick start](QUICK_START.md) | Local setup |
+| [API reference](API_REFERENCE.md) | HTTP and real-time contracts |
+| [Testing guide](TESTING_GUIDE.md) | Verification instructions |
+| [Backend](backend/) | Django, game logic, authentication and persistence |
+| [Frontend](frontend/) | Angular UI and API integration |
+
+**Status:** academic/local project. The architecture and setup are documented; this documentation update does not certify current end-to-end execution, online deployment or production security. Review platform-specific engine dependencies before use. Existing source and detailed instructions are preserved below.
+
 
 ---
 
