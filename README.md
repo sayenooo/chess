@@ -258,4 +258,4 @@ Triggered when checkmate, stalemate, or resign occurs:
 
 ## Configuration CI
 
-[Backend configuration checks](https://github.com/sayenooo/chess/actions/workflows/config-check.yml) verify Django system checks, local startup configuration, and explicit key enforcement when debug is disabled. This is a scoped configuration check, not full gameplay, frontend or production-security acceptance. First run pending.
+[Backend configuration checks](https://github.com/sayenooo/chess/actions/workflows/config-check.yml) verify Django system checks, local startup configuration, and explicit key enforcement when debug is disabled. This is a scoped configuration check, not full gameplay, frontend or production-security acceptance. [First run passed](https://github.com/sayenooo/chess/actions/runs/48827970819) on revision `f24f3138`: Django system check and environment-secret configuration checks completed successfully. This does not remove the previously committed key from Git history or establish full game acceptance.
