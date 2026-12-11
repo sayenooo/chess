@@ -58,3 +58,9 @@ coverage.xml
 # Misc
 *.env
 *.local
+
+# Environment variants and local settings
+.env.*
+!.env.example
+*.sqlite
+*.db

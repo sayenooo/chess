@@ -19,6 +19,12 @@ A software engineering project combining a Django REST API, WebSocket game sessi
 
 ---
 
+## Local configuration and security
+
+The default configuration is for loopback development only. Django generates an ephemeral secret when no environment key is provided; restarting can invalidate existing sessions and JWTs. For stable local sessions set a fresh, private `DJANGO_SECRET_KEY` environment variable before starting Django. Never commit it. Set `DJANGO_DEBUG=0` to disable debug mode; this requires an explicit secret. The existing allowed hosts remain loopback-only. This is not a production deployment configuration.
+
+A previously committed development key remains in Git history. Do not reuse it in any environment. If it was used by a deployed service, rotate it and invalidate affected sessions/tokens. No history rewrite is performed by this update.
+
 ## 🛠 Tech Stack
 
 | Component | Technologies |
