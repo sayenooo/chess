@@ -1,0 +1,39 @@
+name: Chess backend configuration checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/config-check.yml'
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Verify local settings and Django configuration
+        run: |
+          python -c "from backend import settings as s; assert s.DEBUG and s.SECRET_KEY and s.ALLOWED_HOSTS == ['127.0.0.1','localhost']"
+          python manage.py check
+      - name: Verify debug-disabled key requirement
+        run: |
+          python - <<'PY'
+          import os, subprocess, sys, secrets
+          env = dict(os.environ, DJANGO_DEBUG='0')
+          env.pop('DJANGO_SECRET_KEY',None)
+          p = subprocess.run([sys.executable,'-c','from backend import settings'],env=env,capture_output=True,text=True)
+          assert p.returncode != 0 and 'DJANGO_SECRET_KEY is required' in p.stderr
+          env['DJANGO_SECRET_KEY']=secrets.token_urlsafe(48)
+          subprocess.run([sys.executable,'-c','import os; from backend import settings as s; assert not s.DEBUG and s.SECRET_KEY == os.environ["DJANGO_SECRET_KEY"]'],env=env,check=True)
+          print('PASS: explicit runtime secret and fail-closed non-debug configuration')
+          PY

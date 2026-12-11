@@ -255,3 +255,7 @@ Triggered when checkmate, stalemate, or resign occurs:
 - **Game**: Records an active instance. Holds `game_type` (SOLO, ONLINE, BOT), white/black players, current board FEN, winner, and status.
 - **Move**: Historic individual turn details. Logs `from_square`, `to_square`, `piece_moved`, and updates statuses (checks/mates). Linked to a `Game`.
 - **MatchmakingQueue**: Stores users currently waiting for an online opponent along with their ratings.
+
+## Configuration CI
+
+[Backend configuration checks](https://github.com/sayenooo/chess/actions/workflows/config-check.yml) verify Django system checks, local startup configuration, and explicit key enforcement when debug is disabled. This is a scoped configuration check, not full gameplay, frontend or production-security acceptance. First run pending.
