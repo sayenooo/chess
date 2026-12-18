@@ -82,8 +82,8 @@ Body: {
 **Ожидаемый результат:**
 ```json
 {
-  "access": "eyJ0eXAiOiJKV1QiLCJhbGc...",
-  "refresh": "eyJ0eXAiOiJKV1QiLCJhbGc..."
+  "access": "<access-token-from-login>",
+  "refresh": "<refresh-token-from-login>"
 }
 ```
 
